@@ -48,7 +48,7 @@
           <p class="mt-5 rounded-box bg-red-50 px-4 py-3 text-sm text-red-800" x-show="cancelled">{{ 'account.cancelled' | t }}</p>
         </div>
 
-        <div class="grid gap-5 md:grid-cols-[1fr_16rem]">
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[1fr_16rem]">
           <ul class="divide-y divide-ritual-border rounded-box border border-ritual-border bg-ritual-bg">
             <template x-for="(line, index) in (order.lineItems || [])" :key="index">
               <li class="flex items-center gap-3 p-3">
