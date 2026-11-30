@@ -19,7 +19,7 @@
 
   {%- comment -%} Loading {%- endcomment -%}
   <div
-    class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]"
+    class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]"
     x-show="!$store.cart.ready || !tenantReady"
     role="status"
   >
@@ -53,7 +53,7 @@
   </div>
 
   <div
-    class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8"
+    class="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8"
     x-show="$store.cart.ready && tenantReady && !tenantError && $store.cart.lineItems.length > 0"
     x-cloak
   >
@@ -306,10 +306,10 @@
           <p class="text-sm text-ritual-muted" x-show="!paymentOptions.length">
             {{ 'checkout.no_provider' | t }}
           </p>
-          <div class="grid gap-2" role="radiogroup" x-show="paymentOptions.length">
+          <div class="grid min-w-0 grid-cols-1 gap-2" role="radiogroup" x-show="paymentOptions.length">
             <template x-for="option in paymentOptions" :key="option.key">
               <div
-                class="rounded-box border p-3 transition-colors"
+                class="min-w-0 rounded-box border p-3 transition-colors"
                 :class="selectedPaymentKey === option.key ? 'border-ritual-primary ring-1 ring-ritual-primary bg-ritual-soft' : 'border-ritual-border bg-ritual-bg'"
               >
                 <button type="button" role="radio" class="flex w-full items-center gap-3 text-left" :aria-checked="selectedPaymentKey === option.key" @click="selectPayment(option)">

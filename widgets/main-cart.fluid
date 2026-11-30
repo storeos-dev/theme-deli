@@ -19,7 +19,7 @@
     <a class="mt-6 inline-flex h-11 items-center rounded-box bg-ritual-primary px-6 text-sm font-semibold text-ritual-on-primary hover:brightness-95" href="/collections/all">{{ 'cart.continue' | t }}</a>
   </div>
 
-  <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]" x-show="$store.cart.lineItems.length > 0" x-cloak>
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[1fr_22rem]" x-show="$store.cart.lineItems.length > 0" x-cloak>
     <ul class="divide-y divide-ritual-border rounded-box border border-ritual-border bg-ritual-bg">
       <template x-for="item in $store.cart.lineItems" :key="$store.cart.lineKey(item)">
         <li class="flex gap-4 p-4">

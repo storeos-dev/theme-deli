@@ -1,5 +1,5 @@
 <section class="page-width mx-auto px-4 py-8 md:py-12" x-data>
-  <div class="grid gap-6 lg:grid-cols-[16rem_1fr]">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[16rem_1fr]">
     <div x-show="$store.customer.signedIn" x-cloak>
       {% render 'account-nav', active: 'wishlist' %}
     </div>
