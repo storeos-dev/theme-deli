@@ -1,3 +1,6 @@
+{% comment %} Navigation comes from the store's menu (Online Store → Menus); the theme links are the fallback. {% endcomment %}
+{%- assign nav_links_menu = menus[props.menu] -%}
+{%- if nav_links_menu and nav_links_menu.links.size > 0 -%}{%- assign nav_links = nav_links_menu.links -%}{%- else -%}{%- assign nav_links = props.links -%}{%- endif -%}
 <header
   x-data="{ menuOpen: false, catOpen: false }"
   x-effect="document.body.classList.toggle('overflow-hidden', menuOpen && !$store.cart.open)"
@@ -170,8 +173,8 @@
       {% endif %}
 
       <nav class="deli-scroller flex min-w-0 flex-1 items-center justify-end gap-7 overflow-x-auto" aria-label="{{ 'general.main_nav' | t }}">
-        {% if props.links.size > 0 %}
-          {% for link in props.links %}
+        {% if nav_links.size > 0 %}
+          {% for link in nav_links %}
             <a class="whitespace-nowrap py-3 text-sm font-medium uppercase tracking-wide underline-offset-4 decoration-2 hover:underline" href="{{ link.href }}">{{ link.label }}</a>
           {% endfor %}
         {% else %}
@@ -206,8 +209,11 @@
         </button>
       </div>
       <div class="flex flex-col p-2">
-        {% for link in props.links %}
+        {% for link in nav_links %}
           <a class="rounded-box px-3 py-3 text-sm font-semibold hover:bg-ritual-soft" href="{{ link.href }}">{{ link.label }}</a>
+          {% for child in link.links %}
+            <a class="rounded-box py-2.5 pl-6 pr-3 text-sm hover:bg-ritual-soft" href="{{ child.href }}">{{ child.label }}</a>
+          {% endfor %}
         {% endfor %}
         <p class="mt-2 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ritual-muted">{{ 'collections.categories' | t }}</p>
         <a class="rounded-box px-3 py-3 text-sm hover:bg-ritual-soft" href="/collections/all">{{ 'collections.all_products' | t }}</a>
@@ -262,9 +268,10 @@
     "helpLink": { "kind": "link", "label": "Help line link", "default": "/pages/contact" },
     "showCategories": { "kind": "boolean", "label": "Show category menu", "default": true },
     "categoriesLabel": { "kind": "text", "label": "Category menu label", "default": "Shop by category" },
+"menu": { "kind": "menu", "label": "Navigation menu", "hint": "Pick a menu from Online Store → Menus. Theme links below are used when it is empty.", "default": "main-menu" },
     "links": {
       "kind": "link-list",
-      "label": "Navigation",
+      "label": "Navigation (fallback)",
       "default": [
         { "label": "Great deals", "href": "/collections/all" }
       ]

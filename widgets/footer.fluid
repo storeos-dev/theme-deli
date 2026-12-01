@@ -1,3 +1,5 @@
+{%- assign footer_columns_menu = menus[props.menu] -%}
+{%- if footer_columns_menu and footer_columns_menu.links.size > 0 -%}{%- assign footer_columns = footer_columns_menu.links -%}{%- else -%}{%- assign footer_columns = props.columns -%}{%- endif -%}
 <footer>
   <div class="page-width mx-auto grid grid-cols-2 gap-x-6 gap-y-10 px-4 py-10 md:py-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] container">
     <div class="col-span-2 lg:col-span-1">
@@ -18,7 +20,7 @@
       </ul>
     </div>
 
-    {% for column in props.columns %}
+    {% for column in footer_columns %}
       <div>
         {% if column.title != blank %}
           <h2 class="mb-4 text-base font-semibold">{{ column.title }}</h2>
@@ -124,9 +126,10 @@
     "phone": { "kind": "text", "label": "Phone", "default": "16469" },
     "email": { "kind": "text", "label": "Email", "default": "" },
     "address": { "kind": "textarea", "label": "Address", "default": "" },
+"menu": { "kind": "menu", "label": "Footer menu", "hint": "Each top-level item is a column heading; its sub-items are the links. Columns below are used when it is empty.", "default": "footer" },
     "columns": {
       "kind": "footer-columns",
-      "label": "Link columns",
+      "label": "Link columns (fallback)",
       "default": [
         {
           "title": "Information",
