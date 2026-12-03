@@ -103,7 +103,7 @@
     <div class="page-width mx-auto flex flex-col items-center gap-1 px-4 py-4 text-sm sm:flex-row sm:justify-between">
       <p>Copyright &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
       {% if props.showPoweredBy %}
-        <p>{{ 'general.powered_by' | t }}</p>
+        <p><a class="hover:text-ritual-accent" href="{{ shop.powered_by_url | default: 'https://storeos.dev' }}" target="_blank" rel="nofollow noopener">{{ 'general.powered_by' | t }}</a></p>
       {% endif %}
     </div>
   </div>
