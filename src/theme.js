@@ -15,6 +15,7 @@ import { createCartStore } from "./cart.js";
 import { createCheckoutForm } from "./checkout.js";
 import { createProductForm, createQuickAdd } from "./product.js";
 import { createSearchSuggest } from "./search.js";
+import { trackSearchPage } from "./track.js";
 
 document.addEventListener("alpine:init", () => {
   Alpine.store("cart", createCartStore());
@@ -35,6 +36,7 @@ window.Alpine = Alpine;
 Alpine.start();
 
 queueMicrotask(() => {
+  trackSearchPage();
   const cart = Alpine.store("cart");
   if (cart && typeof cart.hydrate === "function") cart.hydrate();
   void Alpine.store("customer").load();

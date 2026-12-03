@@ -7,6 +7,7 @@
  * StoreOS React pages, so a shopper stays signed in across both.
  */
 import { readConfig, readCookie } from "./config.js";
+import { trackAddToWishlist } from "./track.js";
 
 const TOKEN_MAX_AGE = 60 * 60 * 24 * 30;
 
@@ -508,7 +509,12 @@ export function createWishlistStore() {
     toggle(product) {
       known.set(String(product._id), product);
       const helper = window.StoreOS?.wishlist;
-      if (helper) return helper.toggle(product._id);
+      if (helper) {
+        return Promise.resolve(helper.toggle(product._id)).then((saved) => {
+          if (saved) trackAddToWishlist(product);
+          return saved;
+        });
+      }
       location.assign(`/account/login?redirectTo=${encodeURIComponent(location.pathname + location.search)}`);
     },
 
