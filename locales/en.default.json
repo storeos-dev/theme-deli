@@ -48,7 +48,9 @@
     "items": "items",
     "each": "each",
     "clear": "Clear bag",
-    "view_bag": "View bag"
+    "view_bag": "View bag",
+    "free_delivery_remaining": "Spend {amount} more for free delivery",
+    "free_delivery_unlocked": "You've unlocked free delivery"
   },
   "checkout": {
     "title": "Checkout",
