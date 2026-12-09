@@ -13,12 +13,14 @@ import {
 } from "./account.js";
 import { createCartStore } from "./cart.js";
 import { createCheckoutForm } from "./checkout.js";
+import { createDiscountsStore } from "./discounts.js";
 import { createProductForm, createQuickAdd } from "./product.js";
 import { createSearchSuggest } from "./search.js";
 import { trackSearchPage } from "./track.js";
 
 document.addEventListener("alpine:init", () => {
   Alpine.store("cart", createCartStore());
+  Alpine.store("discounts", createDiscountsStore());
   Alpine.store("customer", createCustomerStore());
   Alpine.store("wishlist", createWishlistStore());
   Alpine.data("ritualCheckout", createCheckoutForm);

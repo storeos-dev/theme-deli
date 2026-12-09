@@ -10,12 +10,15 @@
 {% endif %}
 
 <article class="group relative flex h-full flex-col rounded-box border border-ritual-border bg-ritual-bg p-3 transition hover:border-ritual-primary hover:shadow-md">
-  {% if has_discount %}
-    <span class="absolute left-2 top-2 z-10 flex flex-col items-center rounded-box bg-ritual-sale px-1.5 py-1 text-center text-[10px] font-semibold leading-none text-white">
-      <span>{{ saving | money }}</span>
-      <span class="mt-0.5">{{ 'products.off' | t }}</span>
-    </span>
-  {% endif %}
+  <span class="pointer-events-none absolute left-2 top-2 z-10 flex flex-col items-start gap-1">
+    {% if has_discount %}
+      <span class="flex flex-col items-center rounded-box bg-ritual-sale px-1.5 py-1 text-center text-[10px] font-semibold leading-none text-white">
+        <span>{{ saving | money }}</span>
+        <span class="mt-0.5">{{ 'products.off' | t }}</span>
+      </span>
+    {% endif %}
+    {% render 'offer-badge', product: product %}
+  </span>
   {%- comment -%} Save for later: stored in the shopper's StoreOS account (signed-out shoppers go to sign-in) {%- endcomment -%}
   <button
     type="button"

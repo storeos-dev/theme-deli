@@ -57,6 +57,7 @@
         <span>{{ 'cart.subtotal' | t }}</span>
         <span class="font-semibold" x-text="$store.cart.formatMoney($store.cart.subTotalAmount)"></span>
       </div>
+      {% render 'cart-discounts' %}
       <p class="rounded-box bg-ritual-soft px-3 py-2 text-xs text-ritual-muted">{{ 'cart.shipping_note' | t }}</p>
       <a class="flex h-11 w-full items-center justify-center rounded-box bg-ritual-primary text-sm font-semibold text-ritual-on-primary hover:brightness-95" href="/checkout">{{ 'cart.checkout' | t }}</a>
       <a class="flex h-11 w-full items-center justify-center rounded-box border border-ritual-border text-sm font-medium hover:border-ritual-primary" href="/collections/all">{{ 'cart.continue' | t }}</a>
