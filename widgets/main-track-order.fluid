@@ -5,17 +5,17 @@
       <h1 class="relative font-heading text-2xl font-bold md:text-3xl">{{ props.heading }}</h1>
       <p class="relative mt-1 text-ritual-muted">{{ props.text }}</p>
       <form class="relative mx-auto mt-6 flex max-w-md" @submit.prevent="submit()">
-        <label class="sr-only" for="deli-track-id">{{ 'account.order_number' | t }}</label>
-        <input id="deli-track-id" class="h-11 min-w-0 flex-1 rounded-l-box border-2 border-r-0 border-ritual-primary bg-ritual-bg px-4 text-sm outline-none focus:border-ritual-accent" type="text" placeholder="{{ 'account.order_number' | t }}" x-model="orderId" autocomplete="off">
-        <button class="inline-flex h-11 shrink-0 items-center rounded-r-box bg-ritual-primary px-5 text-sm font-semibold text-ritual-on-primary hover:brightness-95" type="submit">{{ 'account.track' | t }}</button>
+        <label class="sr-only" for="deli-track-id">{{ 'Order number' | t }}</label>
+        <input id="deli-track-id" class="h-11 min-w-0 flex-1 rounded-l-box border-2 border-r-0 border-ritual-primary bg-ritual-bg px-4 text-sm outline-none focus:border-ritual-accent" type="text" placeholder="{{ 'Order number' | t }}" x-model="orderId" autocomplete="off">
+        <button class="inline-flex h-11 shrink-0 items-center rounded-r-box bg-ritual-primary px-5 text-sm font-semibold text-ritual-on-primary hover:brightness-95" type="submit">{{ 'Track order' | t }}</button>
       </form>
     </div>
 
     <div class="mt-6 rounded-box border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert" x-show="error" x-text="error" x-cloak></div>
     <div class="mt-6 h-48 animate-pulse rounded-box bg-ritual-soft" x-show="loading" x-cloak></div>
     <div class="mt-6 rounded-box border border-dashed border-ritual-border p-8 text-center" x-show="notFound" x-cloak>
-      <p class="font-semibold">{{ 'account.order_not_found' | t }}</p>
-      <p class="mt-1 text-sm text-ritual-muted">{{ 'account.order_not_found_hint' | t }}</p>
+      <p class="font-semibold">{{ "We couldn't find that order" | t }}</p>
+      <p class="mt-1 text-sm text-ritual-muted">{{ 'Check the number on your confirmation message and try again.' | t }}</p>
     </div>
 
     <template x-if="order">
@@ -23,14 +23,14 @@
         <div class="rounded-box border border-ritual-border bg-ritual-bg p-5 md:p-6">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p class="text-sm text-ritual-muted">{{ 'account.order' | t }}</p>
+              <p class="text-sm text-ritual-muted">{{ 'Order' | t }}</p>
               <p class="font-heading text-xl font-bold">#<span x-text="order.invoiceUID || order._id"></span></p>
               <p class="text-sm text-ritual-muted" x-text="formatDate(order.createdAt)"></p>
             </div>
             <span class="rounded-full px-3 py-1 text-xs font-semibold" :class="statusTone(order.invoiceStatus)" x-text="statusLabel(order.invoiceStatus)"></span>
           </div>
 
-          <ol class="mt-6 grid grid-cols-5 gap-1" x-show="!cancelled" aria-label="{{ 'account.progress' | t }}">
+          <ol class="mt-6 grid grid-cols-5 gap-1" x-show="!cancelled" aria-label="{{ 'Delivery progress' | t }}">
             <template x-for="(step, index) in steps" :key="step">
               <li class="flex flex-col items-center text-center">
                 <div class="flex w-full items-center">
@@ -45,10 +45,10 @@
               </li>
             </template>
           </ol>
-          <p class="mt-5 rounded-box bg-red-50 px-4 py-3 text-sm text-red-800" x-show="cancelled">{{ 'account.cancelled' | t }}</p>
+          <p class="mt-5 rounded-box bg-red-50 px-4 py-3 text-sm text-red-800" x-show="cancelled">{{ 'This order was cancelled. Contact us if you have questions.' | t }}</p>
         </div>
 
-        <div class="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[1fr_16rem]">
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,1fr)_16rem]">
           <ul class="divide-y divide-ritual-border rounded-box border border-ritual-border bg-ritual-bg">
             <template x-for="(line, index) in (order.lineItems || [])" :key="index">
               <li class="flex items-center gap-3 p-3">
@@ -64,11 +64,11 @@
             </template>
           </ul>
           <div class="h-fit space-y-2 rounded-box border border-ritual-border bg-ritual-bg p-4 text-sm">
-            <div class="flex justify-between"><span>{{ 'cart.subtotal' | t }}</span><span x-text="$store.cart.formatMoney(order.subTotalAmount)"></span></div>
-            <div class="flex justify-between" x-show="order.deliveryCharge"><span>{{ 'checkout.delivery_charge' | t }}</span><span x-text="$store.cart.formatMoney(order.deliveryCharge)"></span></div>
-            <div class="flex justify-between text-ritual-accent" x-show="order.couponDiscount"><span>{{ 'checkout.discount' | t }}</span><span x-text="'−' + $store.cart.formatMoney(order.couponDiscount)"></span></div>
-            <div class="flex justify-between border-t border-ritual-border pt-2 text-base font-semibold"><span>{{ 'checkout.total' | t }}</span><span class="text-ritual-accent" x-text="$store.cart.formatMoney(order.netTotalAmount)"></span></div>
-            <p class="pt-2 text-xs text-ritual-muted" x-show="order.paymentMethod" x-text="order.paymentMethod === 'COD' ? '{{ 'checkout.cod' | t }}' : '{{ 'checkout.online' | t }}'"></p>
+            <div class="flex justify-between"><span>{{ 'Subtotal' | t }}</span><span x-text="$store.cart.formatMoney(order.subTotalAmount)"></span></div>
+            <div class="flex justify-between" x-show="order.deliveryCharge"><span>{{ 'Delivery' | t }}</span><span x-text="$store.cart.formatMoney(order.deliveryCharge)"></span></div>
+            <div class="flex justify-between text-ritual-accent" x-show="order.couponDiscount"><span>{{ 'Discount' | t }}</span><span x-text="'−' + $store.cart.formatMoney(order.couponDiscount)"></span></div>
+            <div class="flex justify-between border-t border-ritual-border pt-2 text-base font-semibold"><span>{{ 'Total' | t }}</span><span class="text-ritual-accent" x-text="$store.cart.formatMoney(order.netTotalAmount)"></span></div>
+            <p class="pt-2 text-xs text-ritual-muted" x-show="order.paymentMethod" x-text="order.paymentMethod === 'COD' ? '{{ 'Cash on delivery' | t }}' : '{{ 'Online payment' | t }}'"></p>
             <p class="text-xs text-ritual-muted" x-show="address()" x-text="address()"></p>
           </div>
         </div>

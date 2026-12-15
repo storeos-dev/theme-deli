@@ -1,7 +1,7 @@
 <section class="page-width mx-auto px-4 py-8 md:py-12">
   <article class="mx-auto max-w-3xl">
     <nav class="mb-4 text-sm text-ritual-muted" aria-label="Breadcrumb">
-      <a class="hover:text-ritual-accent" href="/">{{ 'general.home' | t }}</a>
+      <a class="hover:text-ritual-accent" href="/">{{ 'Home' | t }}</a>
       <span class="mx-2">/</span>
       <span class="text-ritual-fg">{{ page.title }}</span>
     </nav>

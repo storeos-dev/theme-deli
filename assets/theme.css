@@ -410,6 +410,9 @@
       max-width: 96rem;
     }
   }
+  .-m-2 {
+    margin: calc(var(--spacing) * -2);
+  }
   .-mx-1 {
     margin-inline: calc(var(--spacing) * -1);
   }
@@ -745,6 +748,9 @@
   .w-6 {
     width: calc(var(--spacing) * 6);
   }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
   .w-10 {
     width: calc(var(--spacing) * 10);
   }
@@ -999,6 +1005,9 @@
   .gap-x-2\.5 {
     column-gap: calc(var(--spacing) * 2.5);
   }
+  .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
+  }
   .gap-x-4 {
     column-gap: calc(var(--spacing) * 4);
   }
@@ -1007,6 +1016,9 @@
   }
   .gap-y-0\.5 {
     row-gap: calc(var(--spacing) * 0.5);
+  }
+  .gap-y-2 {
+    row-gap: calc(var(--spacing) * 2);
   }
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
@@ -1361,9 +1373,6 @@
   }
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
-  }
-  .px-8 {
-    padding-inline: calc(var(--spacing) * 8);
   }
   .py-0 {
     padding-block: 0px;
@@ -2072,6 +2081,9 @@
       width: calc(var(--spacing) * 12);
       height: calc(var(--spacing) * 12);
     }
+    .sm\:w-9 {
+      width: calc(var(--spacing) * 9);
+    }
     .sm\:w-52 {
       width: calc(var(--spacing) * 52);
     }
@@ -2101,6 +2113,9 @@
     }
     .sm\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
+    }
+    .sm\:px-8 {
+      padding-inline: calc(var(--spacing) * 8);
     }
     .sm\:text-left {
       text-align: left;
@@ -2199,8 +2214,8 @@
     .md\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .md\:grid-cols-\[1fr_16rem\] {
-      grid-template-columns: 1fr 16rem;
+    .md\:grid-cols-\[minmax\(0\,1fr\)_16rem\] {
+      grid-template-columns: minmax(0,1fr) 16rem;
     }
     .md\:grid-cols-\[minmax\(max-content\,1fr\)_minmax\(0\,40rem\)_minmax\(max-content\,1fr\)\] {
       grid-template-columns: minmax(max-content,1fr) minmax(0,40rem) minmax(max-content,1fr);
@@ -2380,14 +2395,14 @@
     .lg\:grid-cols-\[1\.4fr_1fr_1fr_1\.2fr\] {
       grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
     }
-    .lg\:grid-cols-\[1fr_22rem\] {
-      grid-template-columns: 1fr 22rem;
-    }
     .lg\:grid-cols-\[12rem_minmax\(0\,1fr\)\] {
       grid-template-columns: 12rem minmax(0,1fr);
     }
-    .lg\:grid-cols-\[16rem_1fr\] {
-      grid-template-columns: 16rem 1fr;
+    .lg\:grid-cols-\[16rem_minmax\(0\,1fr\)\] {
+      grid-template-columns: 16rem minmax(0,1fr);
+    }
+    .lg\:grid-cols-\[minmax\(0\,1fr\)_22rem\] {
+      grid-template-columns: minmax(0,1fr) 22rem;
     }
     .lg\:grid-cols-\[minmax\(0\,1fr\)_24rem\] {
       grid-template-columns: minmax(0,1fr) 24rem;
@@ -2652,6 +2667,37 @@
 }
 :host [data-deli-floating-cart] {
   display: none !important;
+}
+.deli-prose, .deli-rich {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.deli-prose img, .deli-rich img, .deli-prose video, .deli-rich video, .deli-prose iframe, .deli-rich iframe {
+  max-width: 100%;
+  height: auto;
+}
+.deli-prose table, .deli-rich table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.deli-prose pre, .deli-rich pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.deli-rich th, .deli-rich td {
+  border: 1px solid var(--color-ritual-border);
+  padding: 0.5em 0.75em;
+}
+.line-clamp-1, .line-clamp-2, .line-clamp-3 {
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea {
+    font-size: 16px;
+  }
 }
 @property --tw-translate-x {
   syntax: "*";

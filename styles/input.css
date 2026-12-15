@@ -174,3 +174,22 @@
 :host [data-deli-floating-cart] {
   display: none !important;
 }
+
+/* ——— Small screens ———
+   Unlayered on purpose, so these win over utilities in the templates. */
+
+/* Merchant-written HTML must never widen the page: long links wrap, and wide
+   tables and code scroll inside their own box. */
+.deli-prose, .deli-rich { min-width: 0; overflow-wrap: anywhere; }
+.deli-prose img, .deli-rich img, .deli-prose video, .deli-rich video, .deli-prose iframe, .deli-rich iframe { max-width: 100%; height: auto; }
+.deli-prose table, .deli-rich table { display: block; max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
+.deli-prose pre, .deli-rich pre { max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
+.deli-rich th, .deli-rich td { border: 1px solid var(--color-ritual-border); padding: 0.5em 0.75em; }
+
+/* A long unbroken product name wraps instead of being cut off. */
+.line-clamp-1, .line-clamp-2, .line-clamp-3 { overflow-wrap: anywhere; }
+
+/* iOS zooms the page when a focused field's text is under 16px. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea { font-size: 16px; }
+}

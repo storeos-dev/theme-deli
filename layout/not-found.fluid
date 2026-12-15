@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ language | default: 'en' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
     <a
       class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-ritual-bg focus:px-3 focus:py-2 focus:text-sm"
       href="#main"
-    >{{ 'general.skip_to_content' | t }}</a>
+    >{{ 'Skip to content' | t }}</a>
 
     {{ content_for_top }}
 
@@ -39,8 +39,8 @@
             </svg>
 
             <p class="mt-6 font-heading text-6xl font-bold leading-none text-ritual-accent md:text-7xl">404</p>
-            <h1 class="mt-3 font-heading text-2xl font-semibold md:text-3xl">{{ 'not_found.title' | t }}</h1>
-            <p class="mx-auto mt-3 max-w-lg text-base text-ritual-muted">{{ 'not_found.body' | t }}</p>
+            <h1 class="mt-3 font-heading text-2xl font-semibold md:text-3xl">{{ 'We couldn’t find that page' | t }}</h1>
+            <p class="mx-auto mt-3 max-w-lg text-base text-ritual-muted">{{ 'The product or page you’re looking for may have moved, sold out or never existed. Try a search, or keep shopping from the categories below.' | t }}</p>
 
             <div class="relative z-20 mx-auto mt-8 max-w-lg text-left">
               {% render 'search-box', id: 'deli-search-404', placeholder: 'Search your products' %}
@@ -49,10 +49,10 @@
             <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a class="inline-flex h-11 items-center gap-2 rounded-box bg-ritual-primary px-6 text-sm font-semibold text-ritual-on-primary hover:brightness-95" href="/">
                 <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 9 10 3.5 16.5 9v7.5h-4.5V12H8v4.5H3.5V9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                {{ 'not_found.home' | t }}
+                {{ 'Back to home' | t }}
               </a>
               <a class="inline-flex h-11 items-center gap-2 rounded-box border border-ritual-border bg-ritual-bg px-6 text-sm font-semibold hover:border-ritual-primary hover:text-ritual-accent" href="/collections/all">
-                {{ 'not_found.shop_all' | t }} →
+                {{ 'Shop all products' | t }} →
               </a>
             </div>
           </div>
@@ -60,7 +60,7 @@
 
         {% if collections.size > 0 %}
           <div class="mt-10 text-center">
-            <h2 class="deli-section-title">{{ 'not_found.browse' | t }}</h2>
+            <h2 class="deli-section-title">{{ 'Browse categories' | t }}</h2>
             <ul class="mt-5 flex flex-wrap justify-center gap-2">
               {% for collection in collections limit: 12 %}
                 <li>

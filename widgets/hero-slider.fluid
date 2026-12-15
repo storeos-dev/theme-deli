@@ -37,10 +37,10 @@
       </div>
 
       {% if slide_count > 1 %}
-        <button type="button" class="absolute left-3 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-ritual-bg/90 text-ritual-fg shadow hover:bg-ritual-highlight" @click="go(i - 1)" aria-label="{{ 'general.previous' | t }}">
+        <button type="button" class="absolute left-3 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-ritual-bg/90 text-ritual-fg shadow hover:bg-ritual-highlight" @click="go(i - 1)" aria-label="{{ 'Previous' | t }}">
           <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button type="button" class="absolute right-3 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-ritual-bg/90 text-ritual-fg shadow hover:bg-ritual-highlight" @click="go(i + 1)" aria-label="{{ 'general.next' | t }}">
+        <button type="button" class="absolute right-3 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-ritual-bg/90 text-ritual-fg shadow hover:bg-ritual-highlight" @click="go(i + 1)" aria-label="{{ 'Next' | t }}">
           <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
@@ -51,10 +51,10 @@
       {% endif %}
     </div>
   {% else %}
-    <div class="flex aspect-[16/7] flex-col items-start justify-center gap-4 rounded-box bg-ritual-primary px-8 text-ritual-on-primary md:aspect-[16/5] md:px-14">
+    <div class="flex aspect-[16/7] flex-col items-start justify-center gap-4 rounded-box bg-ritual-primary px-6 py-10 sm:px-8 text-ritual-on-primary md:aspect-[16/5] md:px-14">
       <h1 class="sf-display max-w-xl font-heading font-bold">{{ props.fallbackHeading }}</h1>
       {% if props.fallbackText != blank %}<p class="max-w-lg text-base md:text-lg">{{ props.fallbackText }}</p>{% endif %}
-      <a class="inline-flex h-11 items-center rounded-box bg-ritual-highlight px-6 text-sm font-semibold text-ritual-fg hover:brightness-95" href="/collections/all">{{ 'general.shop_now' | t }}</a>
+      <a class="inline-flex h-11 items-center rounded-box bg-ritual-highlight px-6 text-sm font-semibold text-ritual-fg hover:brightness-95" href="/collections/all">{{ 'Shop now' | t }}</a>
     </div>
   {% endif %}
 </section>

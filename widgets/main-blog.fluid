@@ -4,7 +4,7 @@
     {% if props.text != blank %}<p class="mt-2 text-ritual-muted">{{ props.text }}</p>{% endif %}
   </div>
 
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
     {% for article in blog.articles %}
       {% assign cover = article.image | image_url %}
       <a class="group flex flex-col overflow-hidden rounded-box border border-ritual-border bg-ritual-bg transition hover:border-ritual-primary hover:shadow-md" href="{{ article.url }}">
@@ -19,11 +19,11 @@
           {% endif %}
           <h2 class="mt-1.5 line-clamp-2 font-heading text-lg font-semibold leading-snug group-hover:text-ritual-accent">{{ article.title }}</h2>
           <p class="mt-2 line-clamp-3 text-sm text-ritual-muted">{{ article.content | replace: '</', ' </' | strip_html | truncate: 150 }}</p>
-          <span class="mt-auto pt-4 text-sm font-semibold text-ritual-accent">{{ 'blog.read_more' | t }} →</span>
+          <span class="mt-auto pt-4 text-sm font-semibold text-ritual-accent">{{ 'Read more' | t }} →</span>
         </div>
       </a>
     {% else %}
-      <p class="col-span-full rounded-box bg-ritual-soft px-6 py-12 text-center text-ritual-muted">{{ 'blog.empty' | t }}</p>
+      <p class="col-span-full rounded-box bg-ritual-soft px-6 py-12 text-center text-ritual-muted">{{ 'No posts yet.' | t }}</p>
     {% endfor %}
   </div>
 </section>

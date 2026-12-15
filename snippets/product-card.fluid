@@ -14,7 +14,7 @@
     {% if has_discount %}
       <span class="flex flex-col items-center rounded-box bg-ritual-sale px-1.5 py-1 text-center text-[10px] font-semibold leading-none text-white">
         <span>{{ saving | money }}</span>
-        <span class="mt-0.5">{{ 'products.off' | t }}</span>
+        <span class="mt-0.5">{{ 'OFF' | t }}</span>
       </span>
     {% endif %}
     {% render 'offer-badge', product: product %}
@@ -32,10 +32,10 @@
     :class="$store.wishlist.has($el.dataset.id) ? 'text-ritual-sale' : 'text-ritual-muted hover:text-ritual-sale'"
     :aria-pressed="$store.wishlist.has($el.dataset.id).toString()"
     @click="$store.wishlist.toggle({ _id: $el.dataset.id, title: $el.dataset.title, handle: $el.dataset.handle, price: Number($el.dataset.price), thumbnail: { external: $el.dataset.image } })"
-    data-label-save="{{ 'wishlist.save' | t | escape }}"
-    data-label-remove="{{ 'wishlist.remove' | t | escape }}"
-    data-label-sign-in="{{ 'wishlist.save_signed_out' | t | escape }}"
-    aria-label="{{ 'wishlist.save' | t }}"
+    data-label-save="{{ 'Save to wishlist' | t | escape }}"
+    data-label-remove="{{ 'Remove from wishlist' | t | escape }}"
+    data-label-sign-in="{{ 'Sign in to save' | t | escape }}"
+    aria-label="{{ 'Save to wishlist' | t }}"
     :aria-label="!$store.customer.signedIn ? $el.dataset.labelSignIn : $store.wishlist.has($el.dataset.id) ? $el.dataset.labelRemove : $el.dataset.labelSave"
   >
     <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true">
@@ -47,7 +47,7 @@
     <div class="relative aspect-square overflow-hidden rounded-box bg-ritual-bg">
       {% unless product.available %}
         <span class="absolute inset-x-0 bottom-0 z-10 bg-ritual-fg/80 py-1 text-center text-[11px] font-medium text-ritual-bg">
-          {{ 'products.sold_out' | t }}
+          {{ 'Sold out' | t }}
         </span>
       {% endunless %}
       {% if card_image != blank %}
@@ -93,26 +93,26 @@
             <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            {{ 'products.add_to_bag' | t }}
+            {{ 'Add to Bag' | t }}
           </button>
           <div
             class="flex h-9 w-full items-center justify-between rounded-box bg-ritual-primary text-ritual-on-primary"
             x-show="qty > 0"
             x-cloak
           >
-            <button type="button" class="inline-flex size-9 items-center justify-center text-lg font-semibold" @click="change(-1)" aria-label="{{ 'cart.decrease' | t }}">−</button>
-            <span class="text-sm font-semibold"><span x-text="qty"></span> {{ 'products.in_bag' | t }}</span>
-            <button type="button" class="inline-flex size-9 items-center justify-center text-lg font-semibold" @click="change(1)" aria-label="{{ 'cart.increase' | t }}">+</button>
+            <button type="button" class="inline-flex h-9 w-8 shrink-0 items-center justify-center text-lg font-semibold sm:w-9" @click="change(-1)" aria-label="{{ 'Decrease quantity' | t }}">−</button>
+            <span class="whitespace-nowrap text-xs font-semibold sm:text-sm"><span x-text="qty"></span> {{ 'in bag' | t }}</span>
+            <button type="button" class="inline-flex h-9 w-8 shrink-0 items-center justify-center text-lg font-semibold sm:w-9" @click="change(1)" aria-label="{{ 'Increase quantity' | t }}">+</button>
           </div>
         </div>
       {% elsif product.available %}
         <a
-          class="inline-flex h-9 w-full items-center justify-center rounded-box bg-ritual-primary px-4 text-sm font-semibold text-ritual-on-primary transition hover:brightness-95"
+          class="inline-flex h-9 w-full items-center justify-center whitespace-nowrap rounded-box bg-ritual-primary px-1 text-xs font-semibold sm:px-4 sm:text-sm text-ritual-on-primary transition hover:brightness-95"
           href="{{ product.url }}"
-        >{{ 'products.choose_options' | t }}</a>
+        >{{ 'Choose options' | t }}</a>
       {% else %}
         <span class="inline-flex h-9 w-full items-center justify-center rounded-box border border-ritual-border px-4 text-sm font-medium text-ritual-muted">
-          {{ 'products.sold_out' | t }}
+          {{ 'Sold out' | t }}
         </span>
       {% endif %}
     </div>

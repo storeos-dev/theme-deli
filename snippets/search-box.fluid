@@ -13,7 +13,7 @@
   @click.outside="close()"
   @keydown.escape="close(); $refs.input.blur()"
 >
-  <label class="sr-only" for="{{ id }}">{{ 'search.title' | t }}</label>
+  <label class="sr-only" for="{{ id }}">{{ 'Search' | t }}</label>
   <input
     id="{{ id }}"
     class="h-11 min-w-0 flex-1 rounded-l-box border-2 border-r-0 border-ritual-primary bg-ritual-bg px-4 text-sm text-ritual-fg outline-none placeholder:text-ritual-muted focus:border-ritual-accent"
@@ -35,7 +35,7 @@
   <button
     class="inline-flex h-11 w-14 shrink-0 items-center justify-center rounded-r-box bg-ritual-primary text-ritual-on-primary hover:brightness-95"
     type="submit"
-    aria-label="{{ 'search.submit' | t }}"
+    aria-label="{{ 'Search' | t }}"
   >
     <svg class="size-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="2"/>
@@ -56,16 +56,16 @@
         <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity=".25"/>
         <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
       </svg>
-      {{ 'search.searching' | t }}
+      {{ 'Searching…' | t }}
     </div>
 
     <p class="px-4 py-3 text-sm text-ritual-muted" x-show="!loading && results.length === 0">
-      {{ 'search.no_suggestions' | t }} “<span class="font-medium text-ritual-fg" x-text="q.trim()"></span>”
+      {{ 'No products found for' | t }} “<span class="font-medium text-ritual-fg" x-text="q.trim()"></span>”
     </p>
 
     <template x-if="results.length > 0">
       <div>
-        <p class="border-b border-ritual-border px-4 py-2 text-xs font-semibold uppercase tracking-wide text-ritual-muted">{{ 'search.products' | t }}</p>
+        <p class="border-b border-ritual-border px-4 py-2 text-xs font-semibold uppercase tracking-wide text-ritual-muted">{{ 'Products' | t }}</p>
         <ul class="max-h-[60vh] overflow-y-auto py-1" :class="loading && 'opacity-60'">
           <template x-for="(item, index) in results" :key="item.id">
             <li role="option" :aria-selected="(active === index).toString()">
@@ -81,7 +81,7 @@
                 <span class="min-w-0 flex-1">
                   <span class="line-clamp-1 text-sm font-medium" x-text="item.title"></span>
                   <span class="text-sm font-semibold text-ritual-accent" x-text="money(item.price)"></span>
-                  <span class="ml-1 text-xs text-ritual-muted" x-show="!item.inStock">· {{ 'products.sold_out' | t }}</span>
+                  <span class="ml-1 text-xs text-ritual-muted" x-show="!item.inStock">· {{ 'Sold out' | t }}</span>
                 </span>
                 <svg class="size-4 shrink-0 text-ritual-muted" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -98,7 +98,7 @@
       @mouseenter="active = results.length"
       x-show="results.length > 0"
     >
-      <span>{{ 'search.see_all' | t }} “<span x-text="q.trim()"></span>”<span class="font-normal text-ritual-muted" x-show="total > 0"> (<span x-text="total"></span>)</span></span>
+      <span>{{ 'See all results for' | t }} “<span x-text="q.trim()"></span>”<span class="font-normal text-ritual-muted" x-show="total > 0"> (<span x-text="total"></span>)</span></span>
       <span aria-hidden="true">→</span>
     </a>
   </div>

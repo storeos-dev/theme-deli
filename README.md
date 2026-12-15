@@ -144,7 +144,6 @@ deli/
 ├── widgets/                 one file per widget (markup + {% schema %})
 ├── snippets/                product-card, search-box, order-card, account-nav, cart-drawer, price
 ├── config/document.json     starting pages, widgets and theme colors
-├── locales/en.default.json  shopper-facing text
 ├── src/                     Alpine.js: cart, search suggestions, quick add, account pages
 ├── styles/input.css         Tailwind source
 ├── assets/                  built theme.css / theme.js, logo.svg, favicon.svg, screenshot.jpg

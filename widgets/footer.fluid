@@ -14,8 +14,8 @@
         <p class="mt-4 text-lg font-semibold">{{ props.tagline }}</p>
       {% endif %}
       <ul class="mt-3 space-y-1.5 text-sm text-ritual-muted">
-        {% if props.phone != blank %}<li>{{ 'general.call_us' | t }}: <a class="font-medium text-ritual-fg hover:text-ritual-accent" href="tel:{{ props.phone }}">{{ props.phone }}</a></li>{% endif %}
-        {% if props.email != blank %}<li>{{ 'general.email' | t }}: <a class="font-medium text-ritual-fg hover:text-ritual-accent" href="mailto:{{ props.email }}">{{ props.email }}</a></li>{% endif %}
+        {% if props.phone != blank %}<li>{{ 'Call us' | t }}: <a class="font-medium text-ritual-fg hover:text-ritual-accent" href="tel:{{ props.phone }}">{{ props.phone }}</a></li>{% endif %}
+        {% if props.email != blank %}<li>{{ 'Email' | t }}: <a class="font-medium text-ritual-fg hover:text-ritual-accent" href="mailto:{{ props.email }}">{{ props.email }}</a></li>{% endif %}
         {% if props.address != blank %}<li>{{ props.address }}</li>{% endif %}
       </ul>
     </div>
@@ -44,7 +44,7 @@
       {% endif %}
 
       {% if props.socialLinks.size > 0 %}
-        <h2 class="mb-3 mt-6 text-base font-semibold">{{ 'general.follow_us' | t }}</h2>
+        <h2 class="mb-3 mt-6 text-base font-semibold">{{ 'Follow us' | t }}</h2>
         <ul class="flex flex-wrap gap-2">
           {% for link in props.socialLinks %}
             {% assign social = link.href | append: ' ' | append: link.label | downcase %}
@@ -103,7 +103,7 @@
     <div class="page-width mx-auto flex flex-col items-center gap-1 px-4 py-4 text-sm sm:flex-row sm:justify-between">
       <p>Copyright &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
       {% if props.showPoweredBy %}
-        <p><a class="hover:text-ritual-accent" href="{{ shop.powered_by_url | default: 'https://storeos.dev' }}" target="_blank" rel="nofollow noopener">{{ 'general.powered_by' | t }}</a></p>
+        <p><a class="hover:text-ritual-accent" href="{{ shop.powered_by_url | default: 'https://storeos.dev' }}" target="_blank" rel="nofollow noopener">{{ 'Powered by StoreOS' | t }}</a></p>
       {% endif %}
     </div>
   </div>

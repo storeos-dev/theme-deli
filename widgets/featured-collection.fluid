@@ -21,7 +21,7 @@
             {% render 'product-card', product: product, delivery_note: props.deliveryNote %}
           </div>
         {% else %}
-          <p class="text-sm text-ritual-muted">{{ 'collections.empty' | t }}</p>
+          <p class="text-sm text-ritual-muted">{{ 'No products yet.' | t }}</p>
         {% endfor %}
       </div>
     {% else %}
@@ -29,7 +29,7 @@
         {% for product in items limit: props.limit %}
           {% render 'product-card', product: product, delivery_note: props.deliveryNote %}
         {% else %}
-          <p class="col-span-full text-sm text-ritual-muted">{{ 'collections.empty' | t }}</p>
+          <p class="col-span-full text-sm text-ritual-muted">{{ 'No products yet.' | t }}</p>
         {% endfor %}
       </div>
     {% endif %}

@@ -14,7 +14,7 @@
   {%- comment -%} Phone header row {%- endcomment -%}
   <div class="mb-3 flex items-center justify-between md:hidden">
     <h2 class="font-heading text-base font-semibold">{{ props.mobileHeading | default: props.heading | default: 'Shop by category' }}</h2>
-    <a class="text-sm font-semibold text-ritual-accent" href="/collections/all">{{ 'general.view_all' | t }} →</a>
+    <a class="text-sm font-semibold text-ritual-accent" href="/collections/all">{{ 'View all' | t }} →</a>
   </div>
 
   <div class="grid grid-cols-4 gap-x-2.5 gap-y-4 sm:gap-x-4 md:gap-4 lg:grid-cols-8">
@@ -33,7 +33,7 @@
         </span>
       </a>
     {% else %}
-      <p class="col-span-full text-sm text-ritual-muted">{{ 'collections.empty' | t }}</p>
+      <p class="col-span-full text-sm text-ritual-muted">{{ 'No products yet.' | t }}</p>
     {% endfor %}
   </div>
 </section>

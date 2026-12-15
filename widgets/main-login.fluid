@@ -1,5 +1,5 @@
 <section class="page-width mx-auto px-4 py-8 md:py-14" x-data="deliLogin">
-  <div class="mx-auto grid max-w-4xl overflow-hidden rounded-box border border-ritual-border bg-ritual-bg shadow-sm md:grid-cols-2">
+  <div class="mx-auto grid grid-cols-1 max-w-4xl overflow-hidden rounded-box border border-ritual-border bg-ritual-bg shadow-sm md:grid-cols-2">
     <div class="relative overflow-hidden bg-ritual-soft p-8 md:p-10">
       <div class="pointer-events-none absolute -bottom-16 -right-16 size-56 rounded-full bg-ritual-primary/25" aria-hidden="true"></div>
       <img class="relative h-14 w-auto" src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" width="77" height="56">
@@ -19,17 +19,17 @@
 
     <div class="p-8 md:p-10">
       <h2 class="font-heading text-xl font-semibold">
-        <span x-show="step === 'phone'">{{ 'account.sign_in' | t }}</span>
-        <span x-show="step === 'otp'" x-cloak>{{ 'account.enter_code' | t }}</span>
+        <span x-show="step === 'phone'">{{ 'Sign in' | t }}</span>
+        <span x-show="step === 'otp'" x-cloak>{{ 'Enter your code' | t }}</span>
       </h2>
-      <p class="mt-1 text-sm text-ritual-muted" x-show="step === 'phone'">{{ 'account.sign_in_hint' | t }}</p>
+      <p class="mt-1 text-sm text-ritual-muted" x-show="step === 'phone'">{{ 'New here? Enter your number and we will create your account.' | t }}</p>
       <p class="mt-1 text-sm text-ritual-muted" x-show="step === 'otp'" x-text="notice" x-cloak></p>
 
       <div class="mt-5 rounded-box border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert" x-show="error" x-text="error" x-cloak></div>
 
       <form class="mt-5 space-y-4" x-show="step === 'phone'" @submit.prevent="sendCode()">
         <label class="block">
-          <span class="mb-1.5 block text-sm font-medium">{{ 'account.phone' | t }}</span>
+          <span class="mb-1.5 block text-sm font-medium">{{ 'Phone number' | t }}</span>
           <input
             class="h-11 w-full rounded-box border border-ritual-border bg-ritual-bg px-3 text-base outline-none focus:border-ritual-primary focus:ring-2 focus:ring-ritual-primary/30"
             type="tel"
@@ -41,18 +41,18 @@
           >
         </label>
         <button class="inline-flex h-11 w-full items-center justify-center rounded-box bg-ritual-primary text-sm font-semibold text-ritual-on-primary hover:brightness-95 disabled:opacity-60" type="submit" :disabled="loading">
-          <span x-show="!loading">{{ 'account.send_code' | t }}</span>
-          <span x-show="loading" x-cloak>{{ 'account.sending' | t }}</span>
+          <span x-show="!loading">{{ 'Send code' | t }}</span>
+          <span x-show="loading" x-cloak>{{ 'Sending…' | t }}</span>
         </button>
       </form>
 
       <form class="mt-5 space-y-4" x-show="step === 'otp'" x-cloak @submit.prevent="verify()">
         <label class="block" x-show="isNew">
-          <span class="mb-1.5 block text-sm font-medium">{{ 'account.name' | t }}</span>
+          <span class="mb-1.5 block text-sm font-medium">{{ 'Full name' | t }}</span>
           <input class="h-11 w-full rounded-box border border-ritual-border bg-ritual-bg px-3 text-base outline-none focus:border-ritual-primary focus:ring-2 focus:ring-ritual-primary/30" type="text" autocomplete="name" x-model="name">
         </label>
         <label class="block">
-          <span class="mb-1.5 block text-sm font-medium">{{ 'account.code' | t }}</span>
+          <span class="mb-1.5 block text-sm font-medium">{{ 'Verification code' | t }}</span>
           <input
             class="h-12 w-full rounded-box border border-ritual-border bg-ritual-bg px-3 text-center font-heading text-2xl tracking-[0.5em] outline-none focus:border-ritual-primary focus:ring-2 focus:ring-ritual-primary/30"
             type="text"
@@ -64,21 +64,21 @@
           >
         </label>
         <button class="inline-flex h-11 w-full items-center justify-center rounded-box bg-ritual-primary text-sm font-semibold text-ritual-on-primary hover:brightness-95 disabled:opacity-60" type="submit" :disabled="loading">
-          <span x-show="!loading">{{ 'account.verify' | t }}</span>
-          <span x-show="loading" x-cloak>{{ 'account.verifying' | t }}</span>
+          <span x-show="!loading">{{ 'Verify and sign in' | t }}</span>
+          <span x-show="loading" x-cloak>{{ 'Verifying…' | t }}</span>
         </button>
         <div class="flex items-center justify-between text-sm">
-          <button type="button" class="text-ritual-muted hover:text-ritual-accent" @click="changeNumber()">{{ 'account.change_number' | t }}</button>
+          <button type="button" class="text-ritual-muted hover:text-ritual-accent" @click="changeNumber()">{{ 'Use a different number' | t }}</button>
           <button type="button" class="font-medium text-ritual-accent disabled:text-ritual-muted" :disabled="resendIn > 0 || loading" @click="sendCode()">
-            <span x-show="resendIn === 0">{{ 'account.resend' | t }}</span>
-            <span x-show="resendIn > 0" x-cloak>{{ 'account.resend_in' | t }} <span x-text="resendIn"></span>s</span>
+            <span x-show="resendIn === 0">{{ 'Resend code' | t }}</span>
+            <span x-show="resendIn > 0" x-cloak>{{ 'Resend in' | t }} <span x-text="resendIn"></span>s</span>
           </button>
         </div>
       </form>
 
       <p class="mt-8 border-t border-ritual-border pt-5 text-sm text-ritual-muted">
-        {{ 'account.track_without' | t }}
-        <a class="font-semibold text-ritual-accent hover:underline" href="/track-order">{{ 'account.track' | t }}</a>
+        {{ 'Checking on an order without an account?' | t }}
+        <a class="font-semibold text-ritual-accent hover:underline" href="/track-order">{{ 'Track order' | t }}</a>
       </p>
     </div>
   </div>
