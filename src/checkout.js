@@ -1,5 +1,6 @@
 import { fileUrl } from "./account.js";
 import { track, trackAddPaymentInfo } from "./track.js";
+import { validEmail, validPhone } from "./contact.js";
 /** Checkout helpers + Alpine form — mirrors React theme order-flow behaviour. */
 
 const ALL_PROVIDERS = ["BKASH", "SSLCOMMERZ"];
@@ -353,6 +354,16 @@ export function createCheckoutForm() {
       return this.discounts?.discountTotal || 0;
     },
 
+    /** Save name, phone and email with the bag as they're typed (abandoned carts). */
+    initContact() {
+      const cart = window.Alpine.store("cart");
+      this.$watch("name", (name) => cart.setContact({ name: name.trim() }));
+      this.$watch("phone", (phone) =>
+        cart.setContact({ phoneNumber: validPhone(phone, cart.currency) }),
+      );
+      this.$watch("email", (email) => cart.setContact({ email: validEmail(email) }));
+    },
+
     get totalAmount() {
       const cart = window.Alpine?.store?.("cart");
       const subtotal = Number(cart?.subTotalAmount) || 0;
@@ -507,6 +518,7 @@ export function createCheckoutForm() {
         this.$watch("selectedArea", (area) => { discounts.area = area || ""; });
         this.$watch("deliverySubArea", (subArea) => { discounts.subArea = subArea || ""; });
       }
+      this.initContact();
       try {
         const res = await cart.api("/api/v1/tenant");
         if (!res.ok) throw new Error("Could not load store checkout settings.");
