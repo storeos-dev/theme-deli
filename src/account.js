@@ -174,6 +174,7 @@ export function createCustomerStore() {
       }
       clearToken(config.tenant);
       this.user = null;
+      await window.Alpine.store("cart")?.forgetContact();
       window.location.assign("/");
     },
 
